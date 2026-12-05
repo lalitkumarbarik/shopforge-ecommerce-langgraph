@@ -11,6 +11,7 @@ Clean, streamlined LangGraph flow keeping every advanced capability:
 
 import os
 import sqlite3
+import tempfile
 import time
 from typing import Annotated, Any, Literal
 
@@ -572,7 +573,11 @@ def build_commerce_graph(
 
 
 def get_sqlite_checkpointer(db_path: str = DEFAULT_DB_PATH) -> SqliteSaver:
-    conn = sqlite3.connect(db_path, check_same_thread=False)
+    try:
+        conn = sqlite3.connect(db_path, check_same_thread=False)
+    except sqlite3.OperationalError:
+        fallback_path = os.path.join(tempfile.gettempdir(), "commerce_agent_state.sqlite")
+        conn = sqlite3.connect(fallback_path, check_same_thread=False)
     return SqliteSaver(conn)
 
 
