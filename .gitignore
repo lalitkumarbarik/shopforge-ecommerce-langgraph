@@ -1,0 +1,21 @@
+# Secrets & environment files (never commit!)
+.env
+.streamlit/secrets.toml
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite checkpoints & test DBs
+*.sqlite
+*.sqlite3
+*.db
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
